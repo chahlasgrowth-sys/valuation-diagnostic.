@@ -1,0 +1,858 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home Valuation Conversion Diagnostic | Shard Media</title>
+
+<style>
+:root {
+  --navy:#0F172A;
+  --deep:#0B1220;
+  --gold:#C5A46D;
+  --ivory:#F7F5EF;
+  --white:#FFFFFF;
+  --muted:#687482;
+  --line:#E5E1D8;
+  --soft:#FBF8F1;
+  --red:#9A5148;
+}
+
+* { box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  margin:0;
+  background:var(--ivory);
+  color:var(--navy);
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.55;
+}
+
+header {
+  background:var(--deep);
+  color:white;
+  padding:24px max(6%,calc((100% - 1080px)/2));
+  border-bottom:4px solid var(--gold);
+}
+
+.brand {
+  font-size:12px;
+  letter-spacing:3px;
+  color:var(--gold);
+  font-weight:bold;
+}
+
+.hero {
+  max-width:1080px;
+  margin:auto;
+  padding:60px 24px 45px;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:35px;
+  align-items:center;
+}
+
+.eyebrow {
+  color:#A17E46;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+
+h1 {
+  font-size:clamp(34px,5vw,54px);
+  line-height:1.08;
+  margin:14px 0;
+}
+
+.hero p {
+  font-size:16px;
+  color:#536171;
+  max-width:620px;
+}
+
+.hero-card {
+  background:var(--navy);
+  color:white;
+  border-radius:14px;
+  padding:27px;
+}
+
+.hero-card strong {
+  color:var(--gold);
+  font-size:12px;
+  letter-spacing:1px;
+}
+
+.hero-card p {
+  color:#E4E8ED;
+  font-size:14px;
+}
+
+main {
+  max-width:1080px;
+  margin:auto;
+  padding:0 24px 65px;
+}
+
+.panel {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:28px;
+  margin-bottom:20px;
+}
+
+h2 {
+  font-size:23px;
+  margin:0 0 8px;
+}
+
+.sub {
+  color:var(--muted);
+  font-size:13px;
+  margin:0 0 23px;
+}
+
+.fields {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+
+label {
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  margin-bottom:7px;
+}
+
+input {
+  width:100%;
+  padding:14px;
+  border:1px solid #D9DDE1;
+  border-radius:7px;
+  font-size:16px;
+  color:var(--navy);
+  background:#FCFCFB;
+}
+
+input:focus {
+  outline:2px solid var(--gold);
+  border-color:var(--gold);
+}
+
+.hint {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+button {
+  border:0;
+  border-radius:7px;
+  padding:15px 21px;
+  font-size:13px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.primary {
+  background:var(--navy);
+  color:white;
+}
+
+.secondary {
+  background:#EEEAE1;
+  color:var(--navy);
+  margin-left:7px;
+}
+
+.actions {
+  margin-top:23px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+}
+
+.secondary { margin-left:0; }
+
+#message {
+  color:var(--red);
+  font-size:13px;
+  margin-top:12px;
+}
+
+#result {
+  display:none;
+  margin-top:24px;
+  border:1px solid #D9C69F;
+  border-radius:13px;
+  overflow:hidden;
+  background:white;
+  scroll-margin-top:20px;
+  animation:appear .45s ease;
+}
+
+@keyframes appear {
+  from { opacity:0; transform:translateY(12px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.result-header {
+  background:var(--navy);
+  color:white;
+  padding:24px;
+}
+
+.result-header .eyebrow {
+  color:var(--gold);
+}
+
+.result-header h2 {
+  font-size:25px;
+  margin:8px 0;
+}
+
+.result-header p {
+  color:#E5E9ED;
+  font-size:14px;
+  margin:0;
+}
+
+.result-body {
+  padding:24px;
+}
+
+.section-label {
+  color:#A17E46;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:1.5px;
+  margin-bottom:10px;
+}
+
+.weakest-box {
+  background:var(--soft);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:20px;
+}
+
+.weakest-name {
+  font-size:19px;
+  font-weight:bold;
+  margin:4px 0 15px;
+}
+
+.weakest-stats {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.stat {
+  background:white;
+  padding:14px;
+  border-radius:8px;
+}
+
+.stat span {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.stat strong {
+  display:block;
+  font-size:25px;
+  margin-top:5px;
+}
+
+.stage-list {
+  margin-top:18px;
+  border-top:1px solid var(--line);
+  padding-top:15px;
+}
+
+.stage-row {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:9px 0;
+  border-bottom:1px solid #F0EEE8;
+  font-size:12px;
+}
+
+.stage-row strong {
+  white-space:nowrap;
+}
+
+.meaning-box {
+  margin-top:23px;
+}
+
+.meaning-box p {
+  color:#536171;
+  font-size:14px;
+  margin:0;
+}
+
+.next-box {
+  margin-top:23px;
+  padding:19px;
+  background:#F7F5EF;
+  border-left:3px solid var(--gold);
+  border-radius:5px;
+}
+
+.next-box p {
+  margin:0;
+  font-size:13px;
+  color:#536171;
+}
+
+.next-box strong {
+  display:block;
+  color:var(--navy);
+  margin-bottom:8px;
+  font-size:13px;
+}
+
+.note {
+  border-top:1px solid var(--line);
+  padding-top:15px;
+  margin-top:22px;
+  color:var(--muted);
+  font-size:11px;
+}
+
+.privacy {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:12px;
+}
+
+footer {
+  background:var(--deep);
+  color:#D9DEE4;
+  padding:28px 24px;
+  text-align:center;
+}
+
+footer strong {
+  color:var(--gold);
+  letter-spacing:2px;
+}
+
+@media(max-width:700px) {
+  .hero {
+    grid-template-columns:1fr;
+    padding-top:38px;
+  }
+
+  .fields {
+    grid-template-columns:1fr;
+  }
+
+  .panel {
+    padding:20px;
+  }
+
+  .result-body {
+    padding:18px;
+  }
+
+  .weakest-stats {
+    grid-template-columns:1fr 1fr;
+  }
+
+  .stage-row {
+    font-size:11px;
+  }
+
+  .actions button {
+    flex:1 1 100%;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  #result { animation:none; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">SHARD MEDIA</div>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">COMPLIMENTARY BUSINESS DIAGNOSTIC</div>
+
+    <h1>Where Are Your Home Valuation Leads Dropping Off?</h1>
+
+    <p>
+      Your website gives homeowners a way to request a free
+      home valuation. But how many of those requests become
+      real seller conversations, listing appointments,
+      and signed listing agreements?
+    </p>
+  </div>
+
+  <div class="hero-card">
+    <strong>THE SCIRANKO TEAM</strong>
+
+    <h2 style="margin:12px 0">
+      Find the weakest step in your conversion process.
+    </h2>
+
+    <p>
+      Enter five aggregate numbers from the same group
+      of valuation requests. Receive an initial assessment
+      of the weakest measured transition and what to investigate next.
+    </p>
+  </div>
+</section>
+
+<main>
+
+<section class="panel">
+
+  <h2>Your Valuation Funnel</h2>
+
+  <p class="sub">
+    Use counts from the same reporting period and the same
+    cohort of valuation requests. Enter aggregate counts only.
+  </p>
+
+  <div class="fields">
+
+    <div>
+      <label for="requests">1. Home valuation requests</label>
+      <input id="requests" type="number" min="0" step="1" placeholder="e.g. 40">
+      <div class="hint">Total unique valuation requests received.</div>
+    </div>
+
+    <div>
+      <label for="contacted">2. Requests successfully contacted</label>
+      <input id="contacted" type="number" min="0" step="1" placeholder="e.g. 32">
+      <div class="hint">Unique requesters reached by your team.</div>
+    </div>
+
+    <div>
+      <label for="conversations">3. Two-way seller conversations</label>
+      <input id="conversations" type="number" min="0" step="1" placeholder="e.g. 20">
+      <div class="hint">Actual conversations, not unanswered calls or emails.</div>
+    </div>
+
+    <div>
+      <label for="appointments">4. Listing appointments held</label>
+      <input id="appointments" type="number" min="0" step="1" placeholder="e.g. 9">
+      <div class="hint">Appointments that actually took place.</div>
+    </div>
+
+    <div>
+      <label for="signed">5. Signed listing agreements</label>
+      <input id="signed" type="number" min="0" step="1" placeholder="e.g. 4">
+      <div class="hint">Signed agreements from this same cohort.</div>
+    </div>
+
+  </div>
+
+  <div class="actions">
+    <button class="primary" onclick="diagnose()">
+      Reveal My Conversion Gap
+    </button>
+
+    <button class="secondary" onclick="resetForm()">
+      Reset
+    </button>
+  </div>
+
+  <div id="message" role="alert" aria-live="polite"></div>
+
+  <!-- RESULT CARD: directly below the action button -->
+
+  <section id="result" aria-live="polite">
+
+    <div class="result-header">
+      <div class="eyebrow">YOUR INITIAL DIAGNOSTIC</div>
+
+      <h2>Your Conversion Assessment</h2>
+
+      <p id="resultIntro"></p>
+    </div>
+
+    <div class="result-body">
+
+      <!-- PART 1: WEAKEST TRANSITION -->
+
+      <div class="section-label">
+        01 — WEAKEST TRANSITION
+      </div>
+
+      <div class="weakest-box">
+
+        <div class="weakest-name" id="weakestName"></div>
+
+        <div class="weakest-stats">
+
+          <div class="stat">
+            <span>Conversion Rate</span>
+            <strong id="weakestRate"></strong>
+          </div>
+
+          <div class="stat">
+            <span>Drop-off Count</span>
+            <strong id="dropoffCount"></strong>
+          </div>
+
+        </div>
+
+        <div class="stage-list">
+          <div class="section-label">OTHER FUNNEL TRANSITIONS</div>
+          <div id="stageSummary"></div>
+        </div>
+
+      </div>
+
+      <!-- PART 2: PRACTICAL MEANING -->
+
+      <div class="meaning-box">
+
+        <div class="section-label">
+          02 — WHAT THIS MEANS IN PRACTICE
+        </div>
+
+        <p id="meaningText"></p>
+
+      </div>
+
+      <!-- PART 3: CALM NEXT STEP -->
+
+      <div class="next-box">
+
+        <strong>03 — CALM NEXT STEP</strong>
+
+        <p>
+          If you'd like a second set of eyes on how this stage
+          operates in your workflow, reply to my email with your
+          cohort numbers or a quick note — no obligation.
+        </p>
+
+      </div>
+
+      <p class="note" id="interpretationNote"></p>
+
+      <p class="privacy">
+        Privacy: This diagnostic runs locally in your browser.
+        Your entered numbers are not transmitted to Shard Media,
+        stored on a server, or used to identify individual homeowners.
+      </p>
+
+    </div>
+  </section>
+
+</section>
+
+<section class="panel">
+
+  <div class="eyebrow">WHY THIS MATTERS</div>
+
+  <h2>
+    A valuation request is the start of a seller conversation —
+    not the finish line.
+  </h2>
+
+  <p class="sub" style="margin-bottom:0">
+    The objective is to identify where interested homeowners
+    stop progressing, then test a focused improvement in that
+    specific stage. No new lead-generation campaign or software
+    platform is assumed.
+  </p>
+
+</section>
+
+</main>
+
+<footer>
+  <strong>SHARD MEDIA</strong>
+
+  <p>
+    Diagnose first. Build the right process. Measure the revenue impact.
+  </p>
+
+  <small>
+    Prepared as a complimentary concept for The Sciranko Team.
+  </small>
+</footer>
+
+<script>
+
+function pct(a,b) {
+  return b === 0 ? null : (a / b) * 100;
+}
+
+const stageDefinitions = [
+
+  {
+    name:"Request → Contact",
+
+    meaning:
+    "Some valuation requests are not progressing to a successful first contact. This is a reason to examine response time, request ownership, and the number and timing of initial contact attempts."
+  },
+
+  {
+    name:"Contact → Conversation",
+
+    meaning:
+    "Initial contact is happening, but it may stop at sending a valuation estimate or a single message without developing into a genuine two-way discussion about the homeowner's selling plans, priorities, and timing."
+  },
+
+  {
+    name:"Conversation → Appointment",
+
+    meaning:
+    "Seller conversations are taking place, but they may not be consistently leading to a specific next step. Review whether the team clearly proposes and secures an appointment to view the property."
+  },
+
+  {
+    name:"Appointment → Signed Listing",
+
+    meaning:
+    "Appointments are being held, but not all are progressing to signed listing agreements. Review how value is communicated during the property consultation, how seller concerns are addressed, and what follow-up takes place before the listing decision."
+  }
+
+];
+
+function diagnose() {
+
+  const ids = [
+    "requests",
+    "contacted",
+    "conversations",
+    "appointments",
+    "signed"
+  ];
+
+  const raw = ids.map(id =>
+    document.getElementById(id).value.trim()
+  );
+
+  const msg = document.getElementById("message");
+  const result = document.getElementById("result");
+
+  msg.textContent = "";
+
+  // VALIDATION: EMPTY, DECIMAL OR NEGATIVE INPUT
+
+  if (
+    raw.some(value =>
+      value === "" ||
+      !Number.isInteger(Number(value)) ||
+      Number(value) < 0
+    )
+  ) {
+    result.style.display = "none";
+    msg.textContent =
+      "Please enter a valid non-negative whole number in all five fields.";
+    return;
+  }
+
+  const v = raw.map(Number);
+
+  // VALIDATION: ZERO STARTING COHORT
+
+  if (v[0] === 0) {
+    result.style.display = "none";
+    msg.textContent =
+      "The starting number of valuation requests is zero. Conversion rates cannot be calculated without at least one request.";
+    return;
+  }
+
+  // VALIDATION: LATER STAGES CANNOT EXCEED PREVIOUS STAGES
+
+  for (let i = 1; i < v.length; i++) {
+
+    if (v[i] > v[i-1]) {
+
+      result.style.display = "none";
+
+      msg.textContent =
+        "Please check your counts: a later stage cannot exceed the preceding stage. Make sure all five numbers represent the same cohort and reporting period.";
+
+      return;
+    }
+  }
+
+  const stages = stageDefinitions.map((definition, i) => {
+
+    const previous = v[i];
+    const current = v[i+1];
+
+    return {
+      ...definition,
+      previous,
+      current,
+      rate: pct(current, previous),
+      dropoff: previous - current
+    };
+
+  });
+
+  // A ZERO DENOMINATOR IS NOT A 0% CONVERSION RATE.
+  // IT IS AN UNMEASURABLE TRANSITION.
+
+  const measurable = stages.filter(s => s.rate !== null);
+
+  if (measurable.length === 0) {
+    result.style.display = "none";
+    msg.textContent =
+      "There is not enough activity to calculate a measurable transition.";
+    return;
+  }
+
+  // IDENTIFY LOWEST MEASURED CONVERSION RATE
+
+  const weakest = measurable.reduce((a,b) =>
+    a.rate <= b.rate ? a : b
+  );
+
+  // IDENTIFY LARGEST NUMERICAL DROP-OFF
+
+  const largestDrop = measurable.reduce((a,b) =>
+    a.dropoff >= b.dropoff ? a : b
+  );
+
+  // RESULT INTRODUCTION
+
+  document.getElementById("resultIntro").textContent =
+    "The following assessment identifies the lowest observed conversion rate in your reported valuation funnel. Use it as a starting point for investigation.";
+
+  // PART 1: WEAKEST TRANSITION
+
+  document.getElementById("weakestName").textContent =
+    weakest.name;
+
+  document.getElementById("weakestRate").textContent =
+    weakest.rate.toFixed(1) + "%";
+
+  document.getElementById("dropoffCount").textContent =
+    weakest.dropoff.toLocaleString("en-US");
+
+  // SUMMARY OF ALL STAGES
+
+  const summary = document.getElementById("stageSummary");
+
+  summary.innerHTML = "";
+
+  stages.forEach(stage => {
+
+    const row = document.createElement("div");
+    row.className = "stage-row";
+
+    const label = document.createElement("span");
+    label.textContent = stage.name;
+
+    const value = document.createElement("strong");
+
+    value.textContent =
+      stage.rate === null
+        ? "N/A — No starting cases"
+        : stage.rate.toFixed(1) + "%";
+
+    row.appendChild(label);
+    row.appendChild(value);
+
+    summary.appendChild(row);
+
+  });
+
+  // PART 2: PRACTICAL MEANING
+
+  document.getElementById("meaningText").textContent =
+    weakest.meaning;
+
+  // INTERPRETATION AND GUARDRAILS
+
+  let note =
+    "This is an initial screening indicator, not a confirmed diagnosis. The lowest conversion rate identifies the weakest proportional transition, while the largest drop-off count identifies the greatest numerical loss.";
+
+  if (largestDrop.name !== weakest.name) {
+
+    note +=
+      " In your data, the largest numerical drop-off occurs at " +
+      largestDrop.name +
+      " (" + largestDrop.dropoff +
+      " cases), which differs from the lowest-rate transition. Both deserve review.";
+
+  } else {
+
+    note +=
+      " The lowest-rate transition also has the largest numerical drop-off in this dataset.";
+
+  }
+
+  const unmeasurable = stages.filter(s => s.rate === null);
+
+  if (unmeasurable.length > 0) {
+
+    note +=
+      " The following transition(s) could not be measured because their starting count was zero: " +
+      unmeasurable.map(s => s.name).join(", ") + ".";
+
+  }
+
+  document.getElementById("interpretationNote").textContent =
+    note;
+
+  // SHOW RESULT DIRECTLY BELOW BUTTON
+
+  result.style.display = "block";
+
+  // SCROLL RESULT INTO VIEW ON MOBILE AND DESKTOP
+
+  requestAnimationFrame(() => {
+
+    result.scrollIntoView({
+      behavior: window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches ? "auto" : "smooth",
+      block:"start"
+    });
+
+  });
+
+}
+
+function resetForm() {
+
+  [
+    "requests",
+    "contacted",
+    "conversations",
+    "appointments",
+    "signed"
+  ].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+
+  document.getElementById("message").textContent = "";
+
+  document.getElementById("result").style.display = "none";
+
+  document.getElementById("requests").focus();
+
+}
+
+</script>
+
+</body>
+</html>
